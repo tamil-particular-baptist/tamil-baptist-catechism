@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamil Baptist Catechism</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .qa-item {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .qa-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .english-column,
+        .tamil-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tamil-column {
+            border-right: 2px solid #e0e0e0;
+            padding-right: 30px;
+        }
+
+        .column-header {
+            font-size: 0.9em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            opacity: 0.6;
+        }
+
+        .question {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.15em;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .question-number {
+            position: absolute;
+            left: 25px;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 50%;
+            min-width: 40px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .qa-item {
+            position: relative;
+            padding-left: 80px;
+        }
+
+        .answer {
+            color: #333;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .tamil-question {
+            color: #764ba2;
+            font-weight: 700;
+            font-size: 1.15em;
+            margin-bottom: 12px;
+            line-height: 1.6;
+            font-family: 'Noto Sans Tamil', 'Lohit Tamil', 'Tamil MN', sans-serif;
+        }
+
+        .tamil-answer {
+            color: #555;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .separator {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #667eea, transparent);
+            margin: 40px 0;
+        }
+
+        .verses-section {
+            margin-top: 20px;
+            grid-column: 1 / -1;
+        }
+
+        .verses-toggle {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+
+        .verses-toggle:hover {
+            background: #5568d3;
+        }
+
+        .verses-toggle::after {
+            content: '▼';
+            font-size: 0.8em;
+            transition: transform 0.3s;
+        }
+
+        .verses-toggle.active::after {
+            transform: rotate(180deg);
+        }
+
+        .verses-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            margin-top: 0;
+        }
+
+        .verses-content.show {
+            max-height: 2000px;
+            margin-top: 15px;
+            overflow-y: auto;
+        }
+
+        .reference-item {
+            margin-bottom: 15px;
+        }
+
+        .reference-toggle {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+            width: 100%;
+            text-align: left;
+        }
+
+        .reference-toggle:hover {
+            background: #5568d3;
+        }
+
+        .reference-toggle::after {
+            content: '▼';
+            font-size: 0.7em;
+            transition: transform 0.3s;
+            margin-left: auto;
+        }
+
+        .reference-toggle.active::after {
+            transform: rotate(180deg);
+        }
+
+        .reference-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            margin-top: 0;
+        }
+
+        .reference-content.show {
+            max-height: 1000px;
+            margin-top: 10px;
+            overflow-y: auto;
+        }
+
+        .reference-label {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .verse-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .verse-column-header {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .verse {
+            background: #f0f4ff;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 3px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .verse-reference {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+            font-size: 0.95em;
+        }
+
+        .verse-text {
+            color: #444;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 1024px) {
+            .qa-item {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding-left: 25px;
+            }
+
+            .tamil-column {
+                border-right: none;
+                border-bottom: 2px solid #e0e0e0;
+                padding-right: 0;
+                padding-bottom: 20px;
+            }
+
+            .question-number {
+                position: static;
+                display: inline-block;
+                margin-right: 10px;
+                margin-bottom: 10px;
+            }
+
+            .verse-columns {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .qa-item {
+                padding: 15px;
+            }
+
+            .question {
+                font-size: 1.1em;
+            }
+
+            .answer {
+                font-size: 1em;
+            }
+
+            .tamil-question {
+                font-size: 1.1em;
+            }
+
+            .tamil-answer {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>The Baptist Catechism</h1>
+        <p class="subtitle">A catechism is a summary of the Christian faith in the form of questions and answers, used for the instruction of believers.</p>
+
+        <div class="qa-item">
+            <span class="question-number">1</span>
+            <div class="tamil-column">
+                <div class="tamil-question">முதலாவது மற்றும் மிக உயர்ந்த உயிரினம் யார்?</div>
+                <div class="tamil-answer">கடவுள் முதலாவது மற்றும் மிக உயர்ந்த உயிரினம்.<sup>1</sup></div>
+            </div>
+            <div class="english-column">
+                <div class="question">Who is the first and chiefest being?</div>
+                <div class="answer">God is the first and chiefest being.<sup>1</sup></div>
+            </div>
+            <div class="verses-section">
+                <button class="verses-toggle" onclick="toggleVerses(this)">📖 View Scripture References</button>
+                <div class="verses-content">
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>1</sup> Reference 1: Isaiah 44:6, 48:12; Psalm 97:9
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">ஏசாயா 44:6</div>
+                                            <div class="verse-text">இஸ்ரவேலின் ராஜாவும் மீட்பருமாகிய சேனைகளின் கர்த்தர் சொல்லுகிறது என்னவென்றால்: நான் முந்தினவரும் நான் கடைசியானவரும் ஆவேன்; என்னையல்லாமல் தேவனில்லை.</div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">ஏசாயா 48:12</div>
+                                            <div class="verse-text">யாக்கோபே! இஸ்ரவேலே! என்னால் அழைக்கப்பட்டவனே! எனக்குச் செவிகொடு; நானே, நான் முந்தினவரும் நான் கடைசியானவரும் ஆவேன்.</div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">சங்கீதம் 97:9</div>
+                                            <div class="verse-text">கர்த்தாவே, நீர் பூமியனைத்தின்மேலும் மகா உன்னதமானவர்; தேவர்கள் எல்லாரின்மேலும் மகா மேன்மையுள்ளவராய் உயர்ந்திருக்கிறீர்.</div>
+                                        </div>
+                                </div>
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Isaiah 44:6</div>
+                                            <div class="verse-text">Thus saith the Lord the King of Israel, and his redeemer the Lord of hosts; I am the first, and I am the last; and beside me there is no God.</div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Isaiah 48:12</div>
+                                            <div class="verse-text">Hearken unto me, O Jacob and Israel, my called; I am he; I am the first, I also am the last.</div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Psalm 97:9</div>
+                                            <div class="verse-text">For thou, Lord, art high above all the earth: thou art exalted far above all gods.</div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="qa-item">
+            <span class="question-number">2</span>
+            <div class="tamil-column">
+                <div class="tamil-question">கடவுள் இருக்கிறார் என்று எல்லோரும் நம்ப வேண்டுமா?</div>
+                <div class="tamil-answer">எல்லோரும் கடவுள் இருக்கிறார் என்று நம்ப வேண்டும்,<sup>1</sup> அது செய்யாதவர்களின் பெரிய பாவம் மற்றும் முட்டாள்தனம்.<sup>2</sup></div>
+            </div>
+            <div class="english-column">
+                <div class="question">Ought everyone to believe there is a God?</div>
+                <div class="answer">Everyone ought to believe there is a God,<sup>1</sup> and it is their great sin and folly who do not.<sup>2</sup></div>
+            </div>
+            <div class="verses-section">
+                <button class="verses-toggle" onclick="toggleVerses(this)">📖 View Scripture References</button>
+                <div class="verses-content">
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>1</sup> Reference 1: Hebrews 11:6
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">எப்ரெயர் 11:6</div>
+                                            <div class="verse-text">விஸுவாசம் இல்லாமல் அவருக்குப் பிரீதிபண்ணுவது அசத்தியம்; ஏனென்றால் கடவுளிடம் வருகிறவன் அவருண்டென்றும், அவரைத் தேடுகிறவர்களுக்கு பரிசுதாரருள்ளவரென்றும் நம்ப வேண்டும்.</div>
+                                        </div>
+                                </div>
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Hebrews 11:6</div>
+                                            <div class="verse-text">But without faith it is impossible to please him: for he that cometh to God must believe that he is, and that he is a rewarder of them that diligently seek him.</div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>2</sup> Reference 2: Psalm 14:1
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">சங்கீதம் 14:1</div>
+                                            <div class="verse-text">மூடன் தன் இதயத்திலே: தேவன் இல்லை என்றான். அவர்கள் கெட்டவர்கள், வேதனையான கிரியைகளைச் செய்தார்கள்; நன்மைசெய்கிறவன் ஒருவனும் இல்லை.</div>
+                                        </div>
+                                </div>
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Psalm 14:1</div>
+                                            <div class="verse-text">The fool hath said in his heart, There is no God. They are corrupt, they have done abominable works, there is none that doeth good.</div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="qa-item">
+            <span class="question-number">3</span>
+            <div class="tamil-column">
+                <div class="tamil-question">கடவுள் இருப்பதை நாம் எப்படி அறிவோம்?</div>
+                <div class="tamil-answer">மனிதனில் இயற்கையின் ஒளி மற்றும் கடவுளின் செயல்கள் கடவுள் இருக்கிறார் என்பதை தெளிவாக அறிவிக்கின்றன.<sup>1</sup> ஆனால் அவருடைய வார்த்தையும் ஆவியும் பாவிகளின் இரட்சிப்புக்காக மட்டுமே அதை முழுமையாகவும் பயனுள்ளதாகவும் செய்கின்றன.<sup>2</sup></div>
+            </div>
+            <div class="english-column">
+                <div class="question">How may we know there is a God?</div>
+                <div class="answer">The light of nature in man, and the works of God, plainly declare that there is a God; <sup>1</sup> but His word and Spirit only do it fully and effectually for the salvation of sinners. <sup>2</sup></div>
+            </div>
+            <div class="verses-section">
+                <button class="verses-toggle" onclick="toggleVerses(this)">📖 View Scripture References</button>
+                <div class="verses-content">
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>1</sup> Reference 1: Romans 1:19-20; Psalms 19:1-3; Acts 17:24
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">ரோமர் 1:19-20</div>
+                                            <div class="verse-text">19 தேவனைக்குறித்து அறியப்படுவது அவர்களுக்குள்ளே வெளிப்படுத்தப்பட்டிருக்கிறது; தேவனே அதை அவர்களுக்கு வெளிப்படுத்தியிருக்கிறார். 20 எப்படியென்றால், காணப்படாதவைகளாகிய அவருடைய நித்திய வல்லமை தேவத்துவம் என்பவைகள், உண்டாக்கப்பட்டிருக்கிறவைகளினாலே, உலகமுண்டானதுமுதற்கொண்டு, தெளிவாய்க் காணப்படும்; ஆதலால் அவர்கள் போக்குச்சொல்ல இடமில்லை. </div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">சங்கீதம் 19:1-2</div>
+                                            <div class="verse-text">1 வானங்கள் தேவனுடைய மகிமையை வெளிப்படுத்துகிறது, ஆகாயவிரிவு அவருடைய கரங்களின் கிரியையை அறிவிக்கிறது. 2 பகலுக்குப் பகல் வார்த்தைகளைப் பொழிகிறது, இரவுக்கு இரவு அறிவைத் தெரிவிக்கிறது. 3 அவைகளுக்குப் பேச்சுமில்லை, வார்த்தையுமில்லை, அவைகளின் சத்தம் கேட்கப்படுவதுமில்லை.</div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">அப்போஸ்தலருடைய நடபடிகள் 17:24</div>
+                                            <div class="verse-text">எல்லாருடைய இருதயங்களையும் அறிந்திருக்கிற கர்த்தாவே, யூதாஸ் என்பவன் தனக்குரிய இடத்துக்குப் போகும்படி இழந்துபோன இந்த ஊழியத்திலும் இந்த அப்போஸ்தலப்பட்டத்திலும் பங்குபெறுவதற்காக, </div>
+                                        </div>
+                                </div>
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Romans 1:19-20</div>
+                                            <div class="verse-text">19 For what can be known about God is plain to them, because God has shown it to them. 20 For his invisible attributes, namely, his eternal power and divine nature, have been clearly perceived, ever since the creation of the world, in the things that have been made. So they are without excuse.</div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Psalms 19:1-3</div>
+                                            <div class="verse-text">The heavens declare the glory of God, and the sky above proclaims his handiwork. 2 Day to day pours out speech, and night to night reveals knowledge. 3 There is no speech, nor are there words, whose voice is not heard.</div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Acts 17:24</div>
+                                            <div class="verse-text">The God who made the world and everything in it, being Lord of heaven and earth, does not live in temples made by man,</div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>2</sup> Reference 2: 1 Corinthians 2:10; 2 Timothy 3:15-16
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">1 கொரிந்தியர் 2:10</div>
+                                            <div class="verse-text">நமக்கோ தேவன் அவைகளைத் தமது ஆவியினாலே வெளிப்படுத்தினார்; அந்த ஆவியானவர் எல்லாவற்றையும், தேவனுடைய ஆழங்களையும், ஆராய்ந்திருக்கிறார். </div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">2 தீமோத்தேயு 3:15-16</div>
+                                            <div class="verse-text">15 வேதவாக்கியங்களெல்லாம் தேவஆவியினால் அருளப்பட்டிருக்கிறது; தேவனுடைய மனுஷன் தேறினவனாகவும், எந்த நற்கிரியையுஞ் செய்யத் தகுதியுள்ளவனாகவும் இருக்கும்படி, 16 அவைகள் உபதேசத்துக்கும், கடிந்துகொள்ளுதலுக்கும் சீர்திருத்தலுக்கும், நீதியைப் படிப்பிக்குதலுக்கும் பிரயோஜனமுள்ளவைகளாயிருக்கிறது. </div>
+                                        </div>
+                                </div>
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">1 Corinthians 2:10</div>
+                                            <div class="verse-text">these things God has revealed to us through the Spirit. For the Spirit searches everything, even the depths of God.</div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">2 Timothy 3:15-16</div>
+                                            <div class="verse-text">15 and how from childhood you have been acquainted with the sacred writings, which are able to make you wise for salvation through faith in Christ Jesus. 16 All Scripture is breathed out by God and profitable for teaching, for reproof, for correction, and for training in righteousness</div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="qa-item">
+            <span class="question-number">4</span>
+            <div class="tamil-column">
+                <div class="tamil-question">கடவுளின் வார்த்தை என்றால் என்ன?</div>
+                <div class="tamil-answer">பழைய மற்றும் புதிய ஏற்பாட்டின் பரிசுத்த வேதாகமங்கள் கடவுளின் வார்த்தை, மற்றும் விசுவாசம் மற்றும் கீழ்ப்படிதலின் ஒரே உறுதியான விதி<sup>1</sup>.</div>
+            </div>
+            <div class="english-column">
+                <div class="question">What is the Word of God?</div>
+                <div class="answer">The Holy Scriptures of the Old and New Testament are the Word of God, and the only certain rule of faith and obedience<sup>1</sup>.</div>
+            </div>
+            <div class="verses-section">
+                <button class="verses-toggle" onclick="toggleVerses(this)">📖 View Scripture References</button>
+                <div class="verses-content">
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>1</sup> Reference 1: 2 Timothy 3:16; Ephesians 2:20
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">2 தீமோத்தேயு 3:16</div>
+                                            <div class="verse-text">அவைகள் உபதேசத்துக்கும், கடிந்துகொள்ளுதலுக்கும் சீர்திருத்தலுக்கும், நீதியைப் படிப்பிக்குதலுக்கும் பிரயோஜனமுள்ளவைகளாயிருக்கிறது. </div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">எபேசியர் 2:20</div>
+                                            <div class="verse-text">அப்போஸ்தலர் தீர்க்கதரிசிகளென்பவர்களுடைய அஸ்திபாரத்தின்மேல் கட்டப்பட்டவர்களுமாயிருக்கிறீர்கள்; அதற்கு இயேசுகிறிஸ்து தாமே மூலைக்கல்லாயிருக்கிறார்;</div>
+                                        </div>
+                                </div>
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">2 Timothy 3:16</div>
+                                            <div class="verse-text">All Scripture is breathed out by God and profitable for teaching, for reproof, for correction, and for training in righteousness</div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Ephesians 2:20</div>
+                                            <div class="verse-text">built on the foundation of the apostles and prophets, Christ Jesus himself being the cornerstone,</div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="qa-item">
+            <span class="question-number">5</span>
+            <div class="tamil-column">
+                <div class="tamil-question">அனைத்து மனிதர்களும் வேதாகமங்களைப் பயன்படுத்தலாமா?</div>
+                <div class="tamil-answer">அனைத்து மனிதர்களும் வேதாகமங்களை படிக்க, கேட்க மற்றும் புரிந்துகொள்ள அனுமதிக்கப்பட மட்டுமல்லாமல், கட்டளையிடப்படுகிறார்கள்<sup>1</sup>.</div>
+            </div>
+            <div class="english-column">
+                <div class="question">May all men make use of the Scriptures?</div>
+                <div class="answer">All men are not only permitted, but commanded and exhorted, to read, hear, and understand the Scriptures<sup>1</sup>.</div>
+            </div>
+            <div class="verses-section">
+                <button class="verses-toggle" onclick="toggleVerses(this)">📖 View Scripture References</button>
+                <div class="verses-content">
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>1</sup> Reference 1: John 5:38, 17:17-18; Revelation 1:3; Acts 8:30
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                        <div>
+                            <div class="verse-column-header">Tamil - தமிழ்</div>
+                            <div class="verse">
+                                <div class="verse-reference">யோவான் 5:38 </div>
+                                    <div class="verse-text">அவர் அனுப்பினவரை நீங்கள் விசுவாசியாதபடியால் அவருடைய வசனம் உங்களில் தரித்திருக்கிறதுமில்லை.  </div>
+                                </div>
+                            <div class="verse">
+                                <div class="verse-reference">யோவான் 17:17-18</div>
+                                    <div class="verse-text">17 உம்முடைய சத்தியத்தினாலே அவர்களைப் பரிசுத்தமாக்கும்; உம்முடைய வசனமே சத்தியம். 18 நீர் என்னை உலகத்தில் அனுப்பினதுபோல, நானும் அவர்களை உலகத்தில் அனுப்புகிறேன்.</div>
+                                </div>
+                            <div class="verse">
+                                <div class="verse-reference">வெளிப்படுத்தின விசேஷம் 1:3</div>
+                                    <div class="verse-text">இந்தத் தீர்க்கதரிசன வசனங்களை வாசிக்கிறவனும், கேட்கிறவர்களும், இதில் எழுதியிருக்கிறவைகளைக் </div>
+                                </div>
+                            <div class="verse">
+                                <div class="verse-reference">அப்போஸ்தலருடைய நடபடிகள் 8:30</div>
+                                    <div class="verse-text">அப்பொழுது பிலிப்பு ஓடிப்போய்ச்சேர்ந்து, அவன் தீர்க்கதரிசியின் ஆகமத்தை வாசிக்கிறதைக் கேட்டு நீர் வாசிக்கிறவைகளின் கருத்து உமக்குத் தெரியுமா என்றான். </div>
+                                </div>
+                        </div>
+                        <div>
+                            <div class="verse-column-header">English</div>
+                            <div class="verse">
+                                <div class="verse-reference">John 5:38</div>
+                                    <div class="verse-text"> and you do not have his word abiding in you, for you do not believe the one whom he has sent. </div>
+                                </div>
+                            <div class="verse">
+                                <div class="verse-reference">John 17:17-18</div>
+                                    <div class="verse-text">17 Sanctify them in the truth; your word is truth. 18 As you sent me into the world, so I have sent them into the world.</div>
+                                </div>
+                            <div class="verse">
+                                <div class="verse-reference">Revelation 1:3</div>
+                                    <div class="verse-text"> Blessed is the one who reads aloud the words of this prophecy, and blessed are those who hear, and who keep what is written in it, for the time is near.</div>
+                                </div>
+                            <div class="verse">
+                                <div class="verse-reference">Acts 8:30</div>
+                                    <div class="verse-text">So Philip ran to him and heard him reading Isaiah the prophet and asked, “Do you understand what you are reading?”</div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="qa-item">
+            <span class="question-number">6</span>
+            <div class="tamil-column">
+                <div class="tamil-question">வேதாகமங்கள் முக்கியமாக என்ன கற்பிக்கின்றன?</div>
+                <div class="tamil-answer">வேதாகமங்கள் முக்கியமாக கடவுளைப் பற்றி மனிதன் என்ன நம்ப வேண்டும், மற்றும் கடவுள் மனிதனிடம் என்ன கடமையை எதிர்பார்க்கிறார் என்பதைக் கற்பிக்கிறது<sup>1</sup>.</div>
+            </div>
+            <div class="english-column">
+                <div class="question">What do the Scriptures principally teach?</div>
+                <div class="answer">The Scriptures principally teach what man is to believe concerning God, and what duty God requires of man<sup>1</sup>.</div>
+            </div>
+            <div class="verses-section">
+                <button class="verses-toggle" onclick="toggleVerses(this)">📖 View Scripture References</button>
+                <div class="verses-content">
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>1</sup> Reference 1: 2 Timothy 1:13, 3:15-16
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">2 தீமோத்தேயு 1:13</div>
+                                            <div class="verse-text">நீ கிறிஸ்து இயேசுவைப்பற்றும் விசுவாசத்தோடும் அன்போடும் என்னிடத்தில் கேட்டிருக்கிற ஆரோக்கியமான வசனங்களின் சட்டத்தைக் கைக்கொண்டிரு. </div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">2 தீமோத்தேயு 3:15-16</div>
+                                            <div class="verse-text">15 வேதவாக்கியங்களெல்லாம் தேவஆவியினால் அருளப்பட்டிருக்கிறது; தேவனுடைய மனுஷன் தேறினவனாகவும், எந்த நற்கிரியையுஞ் செய்யத் தகுதியுள்ளவனாகவும் இருக்கும்படி, 16 அவைகள் உபதேசத்துக்கும், கடிந்துகொள்ளுதலுக்கும் சீர்திருத்தலுக்கும், நீதியைப் படிப்பிக்குதலுக்கும் பிரயோஜனமுள்ளவைகளாயிருக்கிறது. </div>
+                                        </div>
+                                </div>
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">2 Timothy 1:13</div>
+                                            <div class="verse-text">Follow the pattern of the sound[d] words that you have heard from me, in the faith and love that are in Christ Jesus.</div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">2 Timothy 3:15-16</div>
+                                            <div class="verse-text">15 and how from childhood you have been acquainted with the sacred writings, which are able to make you wise for salvation through faith in Christ Jesus. 16 All Scripture is breathed out by God and profitable for teaching, for reproof, for correction, and for training in righteousness.</div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="qa-item">
+            <span class="question-number">7</span>
+            <div class="tamil-column">
+                <div class="tamil-question">கடவுள் என்றால் என்ன?</div>
+                <div class="tamil-answer">கடவுள் ஒரு ஆவியாகும் <sup>1</sup>, அவரது இருப்பு<sup>5</sup>, ஞானம்<sup>6</sup>, சக்தி<sup>7</sup>, பரிசுத்தம்<sup>8</sup>, நீதி, நன்மை, மற்றும் உண்மையில்<sup>9</sup> எல்லையற்ற<sup>2</sup>, நித்திய<sup>3</sup> மற்றும் மாறாதவர்<sup>4</sup>.</div>
+            </div>
+            <div class="english-column">
+                <div class="question">What is God?</div>
+                <div class="answer">God is a Spirit<sup>1</sup>, infinite<sup>2</sup>, eternal<sup>3</sup>, and unchangeable<sup>4</sup>, in His being<sup>5</sup>, wisdom<sup>6</sup>, power<sup>7</sup>, holiness<sup>8</sup>, justice, goodness, and truth<sup>9</sup>.</div>
+            </div>
+            <div class="verses-section">
+                <button class="verses-toggle" onclick="toggleVerses(this)">📖 View Scripture References</button>
+                <div class="verses-content">
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>1</sup> Reference 1: John 4:24
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">யோவான் 4:24</div>
+                                            <div class="verse-text">தேவன் ஆவியாயிருக்கிறார், அவரைத் தொழுதுகொள்ளுகிறவர்கள் ஆவியோடும் உண்மையோடும் அவரைத் தொழுதுகொள்ளவேண்டும் என்றார். </div>
+                                        </div>
+                                </div>
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">John 4:24</div>
+                                            <div class="verse-text">God is spirit, and those who worship him must worship in spirit and truth.</div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>2</sup> Reference 2: Job 11:7-9
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">யோபு 11:7-9</div>
+                                            <div class="verse-text">7 தேவனுடைய அந்தரங்க ஞானத்தை நீர் ஆராய்ந்து, சர்வல்லவருடைய சம்பூரணத்தை நீர் அறியக்கூடுமோ? 8 அது வானபரியந்தம் உயர்ந்தது; உம்மால் என்ன ஆகும்? அது பாதாளத்திலும் ஆழமானது, நீர் அறியக்கூடியது என்ன? 9 அதின் அளவு பூமியைப்பார்க்கிலும் நீளமும் சமுத்திரத்தைப்பார்க்கிலும் அகலமுமாயிருக்கிறது.</div>
+                                        </div>
+                                </div>
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Job 11:7-9</div>
+                                            <div class="verse-text">7 "Can you find out the deep things of God? Can you find out the limit of the Almighty? 8 It is higher than heaven[c]—what can you do? Deeper than Sheol—what can you know? 9 Its measure is longer than the earth and broader than the sea. </div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>3</sup> Reference 3: Psalm 90:2
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">சங்கீதம் 90:2</div>
+                                            <div class="verse-text">பர்வதங்கள் தோன்றுமுன்னும், நீர் பூமியையும் உலகத்தையும் உருவாக்குமுன்னும், நீரே அநாதியாய் என்றென்றைக்கும் தேவனாயிருக்கிறீர். </div>
+                                        </div>
+                                </div>
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Psalm 90:2</div>
+                                            <div class="verse-text">Before the mountains were brought forth, or ever you had formed the earth and the world, from everlasting to everlasting you are God.</div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>4</sup> Reference 4: James 1:17
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">யாக்கோபு 1:17</div>
+                                            <div class="verse-text">நன்மையான எந்த ஈவும் பூரணமான எந்த வரமும் பரத்திலிருந்துண்டாகி, சோதிகளின் பிதாவினிடத்திலிருந்து இறங்கிவருகிறது; அவரிடத்தில் யாதொரு மாறுதலும் யாதொரு வேற்றுமையின் நிழலுமில்லை. </div>
+                                        </div>
+                                </div>
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">James 1:17</div>
+                                            <div class="verse-text">Every good gift and every perfect gift is from above, coming down from the Father of lights, with whom there is no variation or shadow due to change.</div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>5</sup> Reference 5: Exodus 3:14
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">யாத்திராகமம் 3:14</div>
+                                            <div class="verse-text">அதற்குத் தேவன்: இருக்கிறவராக இருக்கிறேன் என்று மோசேயுடனே சொல்லி, இருக்கிறேன் என்பவர் என்னை உங்களிடத்துக்கு அனுப்பினார் என்று இஸ்ரவேல் புத்திரரோடே சொல்வாயாக என்றார்.</div>
+                                        </div>
+                        </div>
+                        <div>
+                            <div class="verse-column-header">English</div>
+                            <div class="verse">
+                                <div class="verse-reference">Exodus 3:14</div>
+                                    <div class="verse-text">God said to Moses, “I am who I am.” And he said, “Say this to the people of Israel: 'I am has sent me to you.'” </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>6</sup> Reference 6: Psalm 147:5
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">சங்கீதம் 147:5</div>
+                                            <div class="verse-text">நம்முடைய ஆண்டவர் பெரியவரும் மகா பெலமுள்ளவருமாயிருக்கிறார்; அவருடைய அறிவு அளவில்லாதது. </div>
+                                        </div>
+                                </div>
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Psalm 147:5</div>
+                                            <div class="verse-text">Great is our Lord, and abundant in power; his understanding is beyond measure.</div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>7</sup> Reference 7: Revelation 4:8, 15:4
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">வெளிப்படுத்தின விசேஷம் 4:8</div>
+                                            <div class="verse-text">அந்த நான்கு ஜீவன்களிலும் ஒவ்வொன்று அவ்வாறு சிறகுகளுள்ளவைகளும், சுற்றிலும் உள்ளேயும் கண்களால் நிறைந்தவைகளுமாயிருந்தன. அவைகள்: இருந்தவரும் இருக்கிறவரும் வருகிறவருமாகிய சர்வவல்லமையுள்ள தேவனாகிய கர்த்தர் பரிசுத்தர் பரிசுத்தர் பரிசுத்தர் என்று இரவும் பகலும் ஓய்வில்லாமல் சொல்லிக்கொண்டிருந்தன.</div>
+                                    </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">வெளிப்படுத்தின விசேஷம் 15:4</div>
+                                            <div class="verse-text">கர்த்தாவே, யார் உமக்குப் பயப்படாமலும், உமது நாமத்தை மகிமைப்படுத்தாமலும் இருக்கலாம்? தேவரீர் ஒருவரே பரிசுத்தர், எல்லா ஜாதிகளும் வந்து உமக்கு முன்பாகத் தொழுதுகொள்வார்கள்; உம்முடைய நீதியான செயல்கள் வெளியரங்கமாயின என்றார்கள். </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Revelation 4:8</div>
+                                            <div class="verse-text">And the four living creatures, each of them with six wings, are full of eyes all around and within, and day and night they never cease to say, "Holy, holy, holy, is the Lord God Almighty, who was and is and is to come!"</div>
+                                    </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Revelation 15:4</div>
+                                            <div class="verse-text">Who will not fear, O Lord, and glorify your name? For you alone are holy. All nations will come and worship you, for your righteous acts have been revealed."</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>9</sup> Reference 9: Exodus 34:6
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">யாத்திராகமம் 34:6</div>
+                                            <div class="verse-text">கர்த்தர் அவனுக்கு முன்பாகக் கடந்துபோகிறபோது, அவர்: கர்த்தர், கர்த்தர்; இரக்கமும், கிருபையும், நீடிய சாந்தமும், மகா தயையும், சத்தியமுமுள்ள தேவன். </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Exodus 34:6</div>
+                                            <div class="verse-text">The Lord passed before him and proclaimed, "The Lord, the Lord, a God merciful and gracious, slow to anger, and abounding in steadfast love and faithfulness, </div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="qa-item">
+            <span class="question-number">8</span>
+            <div class="tamil-column">
+                <div class="tamil-question">ஒன்றுக்கு மேற்பட்ட கடவுள்கள் உள்ளனரா?</div>
+                <div class="tamil-answer">ஒன்றே ஒன்று மட்டுமே, வாழும் மற்றும் உண்மையான கடவுள்<sup>1</sup>.</div>
+            </div>
+            <div class="english-column">
+                <div class="question">Are there more Gods than one?</div>
+                <div class="answer">There is but one only, the living and true God<sup>1</sup>.</div>
+            </div>
+            <div class="verses-section">
+                <button class="verses-toggle" onclick="toggleVerses(this)">📖 View Scripture References</button>
+                <div class="verses-content">
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>1</sup> Reference 1: Deuteronomy 6:4; Jeremiah 10:10
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">உபாகமம் 6:4</div>
+                                        <div class="verse-text">இஸ்ரவேலே, கேள்: நம்முடைய தேவனாகிய கர்த்தர் ஒருவரே கர்த்தர். </div>
+                                    </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">எரேமியா 10:10</div>
+                                        <div class="verse-text">கர்த்தரோ மெய்யான தெய்வம்; அவர் ஜீவனுள்ள தேவன், நித்திய ராஜா; அவருடைய கோபத்தினால் பூமி அதிரும்; அவருடைய உக்கிரத்தை ஜாதிகள் சகிக்கமாட்டார்கள். </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Deuteronomy 6:4</div>
+                                        <div class="verse-text">"Hear, O Israel: The Lord our God, the Lord is one."</div>
+                                    </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Jeremiah 10:10</div>
+                                        <div class="verse-text">But the Lord is the true God; he is the living God and the everlasting King. At his wrath the earth quakes, and the nations cannot endure his indignation.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="qa-item">
+            <span class="question-number">9</span>
+            <div class="tamil-column">
+                <div class="tamil-question">இறையருளில் எத்தனை பேர் உள்ளனர்?</div>
+                <div class="tamil-answer">பிதா, குமாரன், பரிசுத்த ஆவி ஆகிய மூன்று பேர் தெய்வீகத்தில் உள்ளனர்;மேலும் இந்த மூவரும் ஒரே கடவுள், சாராம்சத்தில் ஒரே மாதிரியானவர்கள், சக்தியிலும் மகிமையிலும் சமமானவர்கள்<sup>1</sup>.</div>
+            </div>
+            <div class="english-column">
+                <div class="question">How many persons are there in the Godhead?</div>
+                <div class="answer">There are three persons in the godhead, the Father, the Son, and the Holy Spirit; and these three are one God, the same in essence, equal in power and glory<sup>1</sup>.</div>
+            </div>
+            <div class="verses-section">
+                <button class="verses-toggle" onclick="toggleVerses(this)">📖 View Scripture References</button>
+                <div class="verses-content">
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>1</sup> Reference 1: 1 John 5:7; Matthew 28:19
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">1 யோவான் 5:7</div>
+                                            <div class="verse-text">பரலோகத்திலே சாட்சியிடுகிறவர்கள் மூவர், பிதா, வார்த்தை, பரிசுத்த ஆவி என்பவர்களே, இம்மூவரும் ஒன்றாயிருக்கிறார்கள்;  </div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">மத்தேயு 28:19</div>
+                                            <div class="verse-text">ஆகையால், நீங்கள் புறப்பட்டுப்போய் சகல ஜாதிகளையும் சீஷராக்கி, பிதா குமாரன் பரிசுத்த ஆவியின் நாமத்திலே அவர்களுக்கு ஞானஸ்நானங்கொடுத்து, </div>
+                                        </div>
+                                </div>
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    <div class="verse">
+                                        <div class="verse-reference"> 1 John 5:7</div>
+                                            <div class="verse-text"> For there are three that bear record in heaven, the Father, the Word, and the Holy Ghost: and these three are one.</div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Matthew 28:19</div>
+                                            <div class="verse-text">Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost:</div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="qa-item">
+            <span class="question-number">10</span>
+            <div class="tamil-column">
+                <div class="tamil-question">கடவுளின் கட்டளைகள் என்ன?</div>
+                <div class="tamil-answer">கடவுளின் கட்டளைகள் அவருடைய விருப்பத்தின் ஆலோசனையின்படி அவருடைய நித்திய நோக்கமாகும், இதன்மூலம், அவர் தனது சொந்த மகிமைக்காக, நடக்கும் அனைத்தையும் முன்னரே தீர்மானித்தார்<sup>1</sup>.</div>
+            </div>
+            <div class="english-column">
+                <div class="question">What are the decrees of God?</div>
+                <div class="answer">The decrees of God are his eternal purpose according to the counsel of his will, whereby, for his own glory, he hath foreordained whatsoever comes to pass <sup>1</sup>.</div>
+            </div>
+            <div class="verses-section">
+                <button class="verses-toggle" onclick="toggleVerses(this)">📖 View Scripture References</button>
+                <div class="verses-content">
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>1</sup> Reference 1: Ephesians 1:4, 1:11; Romans 9:22-23; Isaiah 46:10; Lamentations 3:37
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">எபேசியர் 1:4</div>
+                                            <div class="verse-text">தமக்குமுன்பாக நாம் அன்பில் பரிசுத்தமுள்ளவர்களும் குற்றமில்லாதவர்களுமாயிருப்பதற்கு, அவர் உலகத்தோற்றத்துக்கு முன்னே கிறிஸ்துவுக்குள் நம்மைத் தெரிந்துகொண்டபடியே,</div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">எபேசியர் 1:11</div>
+                                            <div class="verse-text">மேலும் கிறிஸ்துவின்மேல் முன்னே நம்பிக்கையாயிருந்த நாங்கள் அவருடைய மகிமைக்குப் புகழ்ச்சியாயிருக்கும்படிக்கு, </div>
+                                        </div>
+
+                                    <div class="verse">
+                                        <div class="verse-reference">ரோமர் 9:22-23</div>
+                                            <div class="verse-text">22 தேவன் தமது கோபத்தைக் காண்பிக்கவும், தமது வல்லமையைத் தெரிவிக்கவும், 23 தாம் மகிமைக்காக எத்தனமாக்கின கிருபாபாத்திரங்கள்மேல் தம்முடைய மகிமையின் ஐசுவரியத்தைத் தெரியப்படுத்தவும் சித்தமாய், அழிவுக்கு எத்தனமாக்கப்பட்ட கோபாக்கினைப் பாத்திரங்கள்மேல் மிகவும் நீடிய சாந்தத்தோடே பொறுமையாயிருந்தாரானால் உனக்கென்ன? </div>
+                                        </div>
+
+                                    <div class="verse">
+                                        <div class="verse-reference">ஏசாயா 46:10</div>
+                                            <div class="verse-text">அந்தத்திலுள்ளவைகளை ஆதிமுதற்கொண்டும், இன்னும் செய்யப்படாதவைகளைப் பூர்வகாலமுதற்கொண்டும் அறிவிக்கிறேன்; என் ஆலோசனை நிலைநிற்கும், எனக்குச் சித்தமானவைகளையெல்லாம் செய்வேன் என்று சொல்லி,  </div>
+                                        </div>
+
+                                    <div class="verse">
+                                        <div class="verse-reference">புலம்பல் 3:37</div>
+                                            <div class="verse-text">ஆண்டவர் கட்டளையிடாதிருக்கக் காரியம் சம்பவிக்கும் என்று சொல்லுகிறவன் யார்? </div>
+                                        </div>
+
+                                </div>
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Ephesians 1:4</div>
+                                            <div class="verse-text"> According as he hath chosen us in him before the foundation of the world, that we should be holy and without blame before him in love:</div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Ephesians 1:11</div>
+                                            <div class="verse-text">In whom also we have obtained an inheritance, being predestinated according to the purpose of him who worketh all things after the counsel of his own will:</div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Romans 9:22-23</div>
+                                            <div class="verse-text">22 What if God, willing to shew his wrath, and to make his power known, endured with much longsuffering the vessels of wrath fitted to destruction: 23 And that he might make known the riches of his glory on the vessels of mercy, which he had afore prepared unto glory,</div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Isaiah 46:10</div>
+                                            <div class="verse-text">Declaring the end from the beginning, and from ancient times the things that are not yet done, saying, My counsel shall stand, and I will do all my pleasure</div>
+                                        </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Lamentations 3:37</div>
+                                            <div class="verse-text"> 37 Who is he that saith, and it cometh to pass, when the Lord commandeth it not?</div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="qa-item">
+            <span class="question-number">11</span>
+            <div class="tamil-column">
+                <div class="tamil-question">கடவுளின் படைப்புகள் என்ன?</div>
+                <div class="tamil-answer">கடவுளின் படைப்புகள், ஆறு நாட்களின் இடைவெளியில், அவருடைய வல்லமையின் வார்த்தையினால், அனைத்தையும் ஒன்றுமில்லாததாக்கி, அனைத்தும் மிகவும் நல்லது.</div>
+            </div>
+            <div class="english-column">
+                <div class="question">What are God's works of creation?</div>
+                <div class="answer">God's works of creation are his making all things of nothing, by the word of his power, in the space of six days, and all very good.</div>
+            </div>
+            <div class="verses-section">
+                <button class="verses-toggle" onclick="toggleVerses(this)">📖 View Scripture References</button>
+                <div class="verses-content">
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>1</sup> Reference 1: Genesis 1:1
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">ஆதியாகமம் 1:1</div>
+                                        <div class="verse-text">ஆதியிலே தேவன் வானத்தையும் பூமியையும் சிருஷ்டித்தார்.</div>
+                                    </div>
+                                </div>
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>2</sup> Reference 2: Hebrews 11:3; Revelation 4:11
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">எபிரெயர் 11:3</div>
+                                        <div class="verse-text">விசுவாசத்தினாலே உலகங்கள் தேவனுடைய வார்த்தையினால் உண்டாக்கப்பட்டதென்றும், இவ்விதமாய்க் காணப்படுகிறவைகள் தோன்றப்படுகிறவைகளால் உண்டாகவில்லையென்றும் அறிந்திருக்கிறோம்.</div>
+                                    </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">வெளிப்படுத்தின விசேஷம் 4:11</div>
+                                        <div class="verse-text">கர்த்தாவே, நீர் மகிமையையும் கனத்தையும் வல்லமையையும் பெற்றுக்கொள்ள பாத்திரராயிருக்கிறீர்; ஏனெனில் நீரே சகலத்தையும் சிருஷ்டித்தீர், உம்முடைய சித்தத்தினாலே அவைகள் இருந்து, சிருஷ்டிக்கப்பட்டது என்றார்கள்.</div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Hebrews 11:3</div>
+                                        <div class="verse-text">By faith we understand that the universe was created by the word of God, so that what is seen was not made out of things that are visible.</div>
+                                    </div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Revelation 4:11</div>
+                                        <div class="verse-text">Worthy are you, our Lord and God, to receive glory and honor and power, for you created all things, and by your will they existed and were created.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    <div class="verse">
+                                        <div class="verse-reference">Genesis 1:1</div>
+                                        <div class="verse-text">In the beginning, God created the heavens and the earth.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function toggleVerses(button) {
+            button.classList.toggle('active');
+            const content = button.nextElementSibling;
+            content.classList.toggle('show');
+        }
+
+        function toggleReference(button) {
+            button.classList.toggle('active');
+            const content = button.nextElementSibling;
+            content.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
