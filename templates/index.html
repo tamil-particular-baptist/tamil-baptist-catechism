@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamil Baptist Catechism</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .qa-item {
+            position: relative;
+            margin-bottom: 35px;
+            padding: 25px;
+            padding-left: 80px;
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .qa-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .english-column,
+        .tamil-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tamil-column {
+            border-right: 2px solid #e0e0e0;
+            padding-right: 30px;
+        }
+
+        .column-header {
+            font-size: 0.9em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            opacity: 0.6;
+        }
+
+        .question {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.15em;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .question-number {
+            position: absolute;
+            left: 25px;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 50%;
+            min-width: 40px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .answer {
+            color: #333;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .tamil-question {
+            color: #764ba2;
+            font-weight: 700;
+            font-size: 1.15em;
+            margin-bottom: 12px;
+            line-height: 1.6;
+            font-family: 'Noto Sans Tamil', 'Lohit Tamil', 'Tamil MN', sans-serif;
+        }
+
+        .tamil-answer {
+            color: #555;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .separator {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #667eea, transparent);
+            margin: 40px 0;
+        }
+
+        .verses-section {
+            margin-top: 20px;
+            grid-column: 1 / -1;
+        }
+
+        .verses-toggle {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+
+        .verses-toggle:hover {
+            background: #5568d3;
+        }
+
+        .verses-toggle::after {
+            content: '▼';
+            font-size: 0.8em;
+            transition: transform 0.3s;
+        }
+
+        .verses-toggle.active::after {
+            transform: rotate(180deg);
+        }
+
+        .verses-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            margin-top: 0;
+        }
+
+        .verses-content.show {
+            max-height: 2000px;
+            margin-top: 15px;
+            overflow-y: auto;
+        }
+
+        .reference-item {
+            margin-bottom: 15px;
+        }
+
+        .reference-toggle {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+            width: 100%;
+            text-align: left;
+        }
+
+        .reference-toggle:hover {
+            background: #5568d3;
+        }
+
+        .reference-toggle::after {
+            content: '▼';
+            font-size: 0.7em;
+            transition: transform 0.3s;
+            margin-left: auto;
+        }
+
+        .reference-toggle.active::after {
+            transform: rotate(180deg);
+        }
+
+        .reference-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            margin-top: 0;
+        }
+
+        .reference-content.show {
+            max-height: 1000px;
+            margin-top: 10px;
+            overflow-y: auto;
+        }
+
+        .reference-label {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .verse-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .verse-column-header {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .verse {
+            background: #f0f4ff;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 3px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .verse-reference {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+            font-size: 0.95em;
+        }
+
+        .verse-text {
+            color: #444;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 1024px) {
+            .qa-item {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding-left: 25px;
+            }
+
+            .tamil-column {
+                border-right: none;
+                border-bottom: 2px solid #e0e0e0;
+                padding-right: 0;
+                padding-bottom: 20px;
+            }
+
+            .question-number {
+                position: static;
+                display: inline-block;
+                margin-right: 10px;
+                margin-bottom: 10px;
+            }
+
+            .verse-columns {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .qa-item {
+                padding: 15px;
+            }
+
+            .question {
+                font-size: 1.1em;
+            }
+
+            .answer {
+                font-size: 1em;
+            }
+
+            .tamil-question {
+                font-size: 1.1em;
+            }
+
+            .tamil-answer {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>The Baptist Catechism</h1>
+        <p class="subtitle">A catechism is a summary of the Christian faith in the form of questions and answers, used for the instruction of believers.</p>
+
+        {% for q in questions %}
+        <div class="qa-item">
+            <span class="question-number">{{ q.number }}</span>
+            <div class="tamil-column">
+                <div class="tamil-question">{{ q.tamil_question }}</div>
+                <div class="tamil-answer">{{ q.tamil_answer | safe }}</div>
+            </div>
+            <div class="english-column">
+                <div class="question">{{ q.english_question }}</div>
+                <div class="answer">{{ q.english_answer | safe }}</div>
+            </div>
+            {% if q.references %}
+            <div class="verses-section">
+                <button class="verses-toggle" onclick="toggleVerses(this)">📖 View Scripture References</button>
+                <div class="verses-content">
+                    {% for ref in q.references %}
+                    <div class="reference-item">
+                        <button class="reference-toggle" onclick="toggleReference(this)">
+                            <sup>{{ ref.number }}</sup> Reference {{ ref.number }}: {{ ref.display }}
+                        </button>
+                        <div class="reference-content">
+                            <div class="verse-columns">
+                                <div>
+                                    <div class="verse-column-header">Tamil - தமிழ்</div>
+                                    {% for v in ref.verses %}
+                                    <div class="verse">
+                                        <div class="verse-reference">{{ v.tamil_ref }}</div>
+                                        <div class="verse-text">{{ v.tamil_text }}</div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                <div>
+                                    <div class="verse-column-header">English</div>
+                                    {% for v in ref.verses %}
+                                    <div class="verse">
+                                        <div class="verse-reference">{{ v.english_ref }}</div>
+                                        <div class="verse-text">{{ v.english_text }}</div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <script>
+        function toggleVerses(button) {
+            button.classList.toggle('active');
+            button.nextElementSibling.classList.toggle('show');
+        }
+
+        function toggleReference(button) {
+            button.classList.toggle('active');
+            button.nextElementSibling.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
